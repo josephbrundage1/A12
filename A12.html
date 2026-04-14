@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Basics Mini-Interaction Page</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    #toggleBox {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript Basics Mini-Interaction Page</h1>
+
+<h2>Click Interaction</h2>
+<button id="clickBtn">Click Me</button>
+<p id="clickMessage">Waiting for a click...</p>
+
+<h2>Toggle Interaction</h2>
+<button id="toggleBtn">Show More</button>
+<div id="toggleBox">This is the content that will be shown or hidden.</div>
+
+<h2>Data Display</h2>
+<button id="loadBtn">Load Resources</button>
+<ul id="resourceList"></ul>
+
+<h2>Reflection</h2>
+<p><strong>DOM is</strong> the structure of a webpage that JavaScript can read and modify.</p>
+<p><strong>An event listener is</strong> a function that waits for a user action, like a click, and then runs code in response.</p>
+
+<script>
+const clickBtn = document.getElementById("clickBtn");
+const clickMessage = document.getElementById("clickMessage");
+let clickCount = 0;
+
+clickBtn.addEventListener("click", function () {
+  clickMessage.textContent = "✅ Click registered!";
+  clickCount++;
+  clickBtn.textContent = "Clicked " + clickCount + " times";
+});
+
+const toggleBtn = document.getElementById("toggleBtn");
+const toggleBox = document.getElementById("toggleBox");
+
+toggleBtn.addEventListener("click", function () {
+  if (toggleBox.style.display === "none") {
+    toggleBox.style.display = "block";
+    toggleBtn.textContent = "Hide More";
+  } else {
+    toggleBox.style.display = "none";
+    toggleBtn.textContent = "Show More";
+  }
+});
+
+const loadBtn = document.getElementById("loadBtn");
+const resourceList = document.getElementById("resourceList");
+
+const resources = [
+  "MDN Web Docs",
+  "W3Schools JavaScript Tutorial",
+  "CodePen",
+  "GitHub Pages",
+  "JavaScript.info"
+];
+
+loadBtn.addEventListener("click", function () {
+  resourceList.innerHTML = "";
+
+  for (let i = 0; i < resources.length; i++) {
+    const li = document.createElement("li");
+    li.textContent = resources[i];
+    resourceList.appendChild(li);
+  }
+});
+</script>
+
+</body>
+</html>
